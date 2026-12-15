@@ -32,7 +32,7 @@ svg .o{stroke:var(--ink);stroke-width:2.5}
 /* header */
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line)}
 .logo{display:flex;align-items:center;gap:8px;font:800 24px var(--display);text-decoration:none;margin:0}
-.logo svg{width:30px;height:30px}
+.logo svg{width:30px;height:30px;flex:none}
 .nav{display:flex;gap:4px;margin-left:auto}
 .nav a{padding:10px 14px;border-radius:99px;text-decoration:none;font-weight:600}
 .nav a:hover,.nav a[aria-current]{background:var(--ink);color:var(--bg)}
@@ -250,6 +250,7 @@ svg[aria-label^=Ribbon]{touch-action:none;cursor:pointer}
   .bars li{grid-template-columns:minmax(0,1fr) 40px}.bars .track{grid-column:1/-1;grid-row:2}
   .nav a{padding:10px}
   .logo{font-size:20px}
+  .streak{display:none}
   .status{margin-left:0;width:100%}
 }
 @media (prefers-reduced-motion:reduce){
