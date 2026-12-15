@@ -20,6 +20,11 @@ Plain HTML, CSS and ES modules. No build step and no dependencies, so it is fast
 - `js/profile.js`: skill profile from local history (not a clinical or IQ measure)
 - `js/store.js`: `localStorage` with an in-memory fallback
 
+## Phone app
+Glint is an installable web app (PWA): `manifest.webmanifest` gives it a name, icon and full-screen mode, and `sw.js` caches every file so it works offline. Add any new file to the `FILES` list in `sw.js` (`npm test` checks this).
+- **Android (Chrome):** open the site and tap **Install app**, or ⋮ menu → **Add to Home screen**.
+- **iPhone (Safari):** open the site, tap **Share** → **Add to Home Screen**.
+
 ## Run
 ```bash
 npm start        # serves on http://localhost:8080 (needs python3)
@@ -28,4 +33,4 @@ npm test         # logic self-checks (needs node 18+)
 ES modules need a web server; opening `index.html` as a file won't work.
 
 ## Deploy
-Upload the folder to any static host (Netlify, Cloudflare Pages, GitHub Pages). Point a custom domain at that host.
+Live at https://dirtymolecule.github.io/glint/ (GitHub Pages, deploys from `main`). Any static host works.

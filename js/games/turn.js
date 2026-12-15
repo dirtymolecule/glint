@@ -1,5 +1,5 @@
 import { shuffle, pick, C } from '../util.js';
-import { chiralShape, flipX, rot, rots, key, drawPoly } from './poly.js';
+import { chiralShape, flipX, rot, rots, key, drawPoly, tileRounds } from './poly.js';
 
 // Shape plus 3 distinct turned mirror images, or null if the shape is too symmetric.
 function makeRound(n) {
@@ -19,33 +19,16 @@ export default {
 
   mount(stage, ctx) {
     const sizes = [5, 5, 6, 6, 7, 7];
-    let round = 0, right = 0, answer, busy;
     stage.innerHTML = `<div class="board turntable"><svg viewBox="0 0 120 120" role="img" aria-label="Model shape"></svg></div>
       <div class="options" role="group" aria-label="Choices"></div>`;
     const svg = stage.querySelector('svg'), opts = stage.querySelector('.options');
 
-    function setup() {
-      busy = false;
+    tileRounds(ctx, opts, C.tomato, round => {
       let r; while (!(r = makeRound(sizes[round])));
-      const choices = shuffle([r.ans, ...r.wrong]);
-      answer = choices.indexOf(r.ans);
       svg.innerHTML = `<circle cx="60" cy="60" r="58" fill="var(--sun-soft)"/>${drawPoly(r.shape, C.tomato)}`;
-      opts.innerHTML = choices.map((c, i) => `<button class="board pickable opt" data-i="${i}" aria-label="Choice ${i + 1}"><svg viewBox="0 0 120 120" aria-hidden="true">${drawPoly(c, C.tomato)}</svg><span>${i + 1}</span></button>`).join('');
       ctx.status(`Spin ${round + 1} of 6`); ctx.say('Which tile is the model, only turned?');
-    }
-    function choose(i) {
-      if (busy || !(i >= 0 && i < 4)) return;
-      busy = true;
-      const ok = i === answer, b = opts.children;
-      if (ok) right++;
-      b[answer].classList.add('win'); if (!ok) b[i].classList.add('miss');
-      ctx.say(ok ? 'Right — same shape, new angle.' : 'That one is a mirror image. The highlighted tile is the true turn.', ok ? 'good' : '');
-      round++;
-      ctx.timeout(round < 6 ? setup : () => ctx.finish(right / 6 * 100, [`${right} of 6 correct`]), ok ? 1100 : 2000);
-    }
-    opts.addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) choose(+b.dataset.i); });
-    ctx.key(e => choose(+e.key - 1));
+      return r;
+    }, 'Right — same shape, new angle.', 'That one is a mirror image. The highlighted tile is the true turn.');
     ctx.hint(this.tip);
-    setup();
   },
 };

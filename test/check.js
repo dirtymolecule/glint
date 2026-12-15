@@ -35,4 +35,9 @@ assert.equal(profile([{ g: 'path', s: 50 }]).enough, false);
 
 const p3 = profile([{ g: 'mirror', s: 60 }, { g: 'glimpse', s: 50 }, { g: 'pattern', s: 20 }, { g: 'pattern', s: 15 }]);
 assert.ok(!p3.weak.some(w => p3.strong.includes(w)), 'no skill is both strong and weak');
+// The offline cache must list every site file, or the installed app breaks offline.
+import { readFileSync, readdirSync } from 'node:fs';
+const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+const files = ['js', 'js/games', 'icons'].flatMap(d => readdirSync(new URL('../' + d, import.meta.url)).filter(f => f.includes('.')).map(f => `${d}/${f}`));
+for (const f of [...files, 'index.html', 'css/site.css', 'manifest.webmanifest']) assert.ok(sw.includes(`'${f}'`), `sw.js caches ${f}`);
 console.log('all checks passed');

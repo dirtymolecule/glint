@@ -185,3 +185,11 @@ function updateStreak() { const s = streak(), el = document.getElementById('stre
 
 addEventListener('hashchange', route);
 route();
+
+// App install: offline cache, plus an Install button where the browser offers one (Android, desktop Chrome).
+try { navigator.serviceWorker?.register('sw.js').catch(() => {}); } catch { /* blocked in sandboxed frames */ }
+let installEvt;
+const installBtn = document.getElementById('install');
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; installBtn.hidden = false; });
+addEventListener('appinstalled', () => { installBtn.hidden = true; });
+installBtn.addEventListener('click', () => { installBtn.hidden = true; installEvt?.prompt(); });

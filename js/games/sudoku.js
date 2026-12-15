@@ -46,7 +46,7 @@ export default {
     let sel = given.indexOf(false), hints = 0, penalties = 0, done = false;
     const t0 = Date.now();
     stage.innerHTML = `
-      <div class="board sudoku" role="grid" aria-label="Shape Sudoku grid">${Array.from({ length: 36 }, (_, i) => `<button class="cell${i % 6 === 2 ? ' br' : ''}${(i / 6 | 0) % 2 === 1 && i < 30 ? ' bb' : ''}" data-i="${i}"></button>`).join('')}</div>
+      <div class="board sudoku" role="group" aria-label="Shape Sudoku grid">${Array.from({ length: 36 }, (_, i) => `<button class="cell${i % 6 === 2 ? ' br' : ''}${(i / 6 | 0) % 2 === 1 && i < 30 ? ' bb' : ''}" data-i="${i}"></button>`).join('')}</div>
       <div class="tray" role="group" aria-label="Shapes">${SYM.map((s, v) => `<button class="btn chip" data-v="${v}" aria-label="${s[0]} (key ${v + 1})">${glyph(v, 13)}</button>`).join('')}<button class="btn chip" data-v="-1" aria-label="Clear cell">✕</button></div>
       <div class="controls"><button class="btn" data-a="check" type="button">Check</button><button class="btn" data-a="reset" type="button">Clear my entries</button></div>`;
     const grid = stage.querySelector('.sudoku'), cells = [...grid.children];
