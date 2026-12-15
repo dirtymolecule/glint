@@ -51,7 +51,7 @@ export default {
       const now = performance.now();
       taps.push(now); tone(0, taps.length === 1); pulse();
       if (taps.length === 1) listen.disabled = true;
-      ctx.timeout(() => { if (phase === 'tap' && taps.at(-1) === now && taps.length > 1) score(); }, 2200); // stopped early
+      ctx.timeout(() => { if (phase === 'tap' && taps.at(-1) === now) score(); }, 2200); // stopped early
       if (taps.length === gaps.length + 1) score();
     }
     function score() {
@@ -60,7 +60,7 @@ export default {
       scores.push(clamp(100 - 250 * err, 0, 100));
       let s = 0; dots('t', [0, ...gaps.map(g => s += g)]); dots('y', rel.slice(0, gaps.length + 1));
       const total = rel.at(-1) - (gaps.slice(0, rel.length - 1).reduce((a, b) => a + b, 0));
-      ctx.say(`${Math.round(err * 100)}% off on average${rel.length < gaps.length + 1 ? ' (a few beats were missing)' : ''}. ${err < .1 ? 'Groovy!' : total < -60 ? 'You rushed a little.' : total > 60 ? 'You dragged a little.' : 'The feel is there — tighten the gaps.'}`, err < .12 ? 'good' : '');
+      ctx.say(`${Math.round(err * 100)}% off on average${rel.length < gaps.length + 1 ? ` — you tapped ${rel.length} of ${gaps.length + 1} beats. Keep going until the pattern ends.` : `. ${err < .1 ? 'Groovy!' : total < -60 ? 'You rushed a little.' : total > 60 ? 'You dragged a little.' : 'The feel is there — tighten the gaps.'}`}`, err < .12 ? 'good' : '');
       round++;
       if (round < PATTERNS.length) ctx.next('Next beat', setup);
       else ctx.next('See results', () => ctx.finish(mean(scores), [`Best round: ${Math.round(Math.max(...scores))}`]));
